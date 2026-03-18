@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundações em Cálice - PREMOLDSUITE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .back-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+        .back-link:hover { color: #60a5fa; }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content" style="align-items: center;">
+            <div style="display: flex; align-items: center; gap: 2rem;">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <h1>PREMOLD<span>SUITE</span></h1>
+                </div>
+                <p>Módulo de Fundações em Cálice</p>
+            </div>
+            <a href="index.html" class="back-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Voltar ao Menu
+            </a>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <div class="grid-container">
+            <!-- Entradas de Dados -->
+            <section class="card input-section">
+                <h2>Parâmetros do Cálice</h2>
+                
+                <form id="calc-form">
+                    <h3 class="section-subtitle">Geometria e Materiais</h3>
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label for="hx">Pilar $h_x$ (Dir. Fletor)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="hx" value="50" step="5" min="20" required>
+                                <span>cm</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="hy">Pilar $h_y$</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="hy" value="40" step="5" min="20" required>
+                                <span>cm</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label for="lemb">Embutimento ($l_{emb}$)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="lemb" value="80" step="5" min="30" required>
+                                <span>cm</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="fck">Concreto ($f_{ck}$)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="fck" value="30" step="1" min="20" required>
+                                <span>MPa</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label for="ec">Parede do Cálice ($e_c$)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="ec" value="20" step="1" min="10" required>
+                                <span>cm</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="f">Folga Graute ($f$)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="f" value="5" step="1" min="3" max="10" required>
+                                <span>cm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 1rem;">
+                        <label>Rugosidade da Interface (Paredes)</label>
+                        <div class="radio-group">
+                            <label class="radio-card has-tooltip">
+                                <input type="radio" name="roughness" value="lisa" checked>
+                                <div class="radio-content" style="padding: 0.75rem;">
+                                    <span class="value" style="font-size: 1.1rem;">Lisa</span>
+                                </div>
+                                <span class="tooltip">Biela com $\mu = 0.3$. Embutimento exigido é maior.</span>
+                            </label>
+                            <label class="radio-card has-tooltip">
+                                <input type="radio" name="roughness" value="rugosa">
+                                <div class="radio-content" style="padding: 0.75rem;">
+                                    <span class="value" style="font-size: 1.1rem;">Rugosa</span>
+                                </div>
+                                <span class="tooltip">Tirante com $\mu = 0.6$. Requer chaves de cisalhamento.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <h3 class="section-subtitle">Esforços na Base do Pilar (Cálculo)</h3>
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label for="MSd" style="color: #60a5fa;">Momento Fletor ($M_{Sd}$)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="MSd" value="250" step="10" min="0" required>
+                                <span>kN.m</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="NSd">Normal de Comp. ($N_{Sd}$)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="NSd" value="800" step="50" min="0" required>
+                                <span>kN</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label for="VSd">Cortante ($V_{Sd}$)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="VSd" value="95" step="5" min="0" required>
+                                <span>kN</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="section-subtitle">Bitolas da Armadura (Aço CA-50)</h3>
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label for="bitolaSup">Arm. Principal (Sup e Inf)</label>
+                            <select id="bitolaSup">
+                                <option value="8.0">8.0 mm</option>
+                                <option value="10.0" selected>10.0 mm</option>
+                                <option value="12.5">12.5 mm</option>
+                                <option value="16.0">16.0 mm</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bitolaVert">Armadura Vertical (Parede)</label>
+                            <select id="bitolaVert">
+                                <option value="6.3">6.3 mm</option>
+                                <option value="8.0" selected>8.0 mm</option>
+                                <option value="10.0">10.0 mm</option>
+                                <option value="12.5">12.5 mm</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        Calcular Cálice
+                    </button>
+                </form>
+            </section>
+
+            <!-- Resultados Visuais -->
+            <section class="results-section">
+                <!-- Esquemático -->
+                <div class="card visual-card">
+                    <div class="card-header">
+                        <h2>Embutimento (Biela e Tirante)</h2>
+                        <span class="badge" id="badge-status">Aguardando</span>
+                    </div>
+                    <div class="canvas-container" style="min-height: 280px;">
+                        <canvas id="sectionCanvas" width="500" height="260"></canvas>
+                    </div>
+                </div>
+
+                <!-- Tabela de Resultados -->
+                <div class="results-grid">
+                    <div class="result-box">
+                        <div class="result-icon">⚖️</div>
+                        <div class="result-data">
+                            <span class="label">Força Colarinho Sup ($H_s$)</span>
+                            <span class="value" id="res-hs">--</span>
+                            <span class="unit">kN</span>
+                        </div>
+                    </div>
+                    <div class="result-box">
+                        <div class="result-icon">⛓️</div>
+                        <div class="result-data">
+                            <span class="label">Arm. Superior do Colarinho</span>
+                            <span class="value" id="res-ash-sup">--</span>
+                            <span class="unit" id="res-ash-sup-unit">cm²</span>
+                        </div>
+                    </div>
+                    <div class="result-box">
+                        <div class="result-icon">⚖️</div>
+                        <div class="result-data">
+                            <span class="label">Arm. Inferior do Colarinho</span>
+                            <span class="value" id="res-ash-inf">--</span>
+                            <span class="unit" id="res-ash-inf-unit">cm²</span>
+                        </div>
+                    </div>
+                    <div class="result-box">
+                        <div class="result-icon">⛓️</div>
+                        <div class="result-data">
+                            <span class="label">Arm. Vertical (Parede)</span>
+                            <span class="value" id="res-asv">--</span>
+                            <span class="unit" id="res-asv-unit">cm²</span>
+                        </div>
+                    </div>
+                    <div class="result-box">
+                        <div class="result-icon">🔨</div>
+                        <div class="result-data">
+                            <span class="label">Punção Face Inferior ($\tau_{Sd}$)</span>
+                            <span class="value" id="res-punc">--</span>
+                            <span class="unit">MPa / Limite</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel de Relatório -->
+                <div class="card" style="margin-top: 1rem; padding: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h3 style="margin-bottom: 0.25rem;">Memorial Detalhado</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">Esforços, esmagamento da biela e punção em PDF.</p>
+                    </div>
+                    <button class="primary-btn" id="btn-export" style="margin-top: 0; background: linear-gradient(135deg, #10b981 0%, #059669 100%);" type="button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Salvar PDF
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="calc_calice.js"></script>
+    <script src="app_calice.js"></script>
+</body>
+</html>
